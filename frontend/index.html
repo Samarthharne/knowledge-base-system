@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Document RAG Chat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 Legal Document RAG Chat</h1>
+            <p>Upload legal documents and chat with them using AI</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Document Upload Section -->
+            <div class="upload-section">
+                <h2>Upload Legal Document</h2>
+                <div class="upload-area" id="uploadArea">
+                    <input type="file" id="fileInput" accept=".pdf" style="display: none;">
+                    <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+                        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                        <p>Click to upload PDF</p>
+                        <p class="file-name" id="fileName"></p>
+                    </div>
+                    <button id="uploadBtn" class="btn btn-primary" disabled>Upload Document</button>
+                    <div id="uploadStatus" class="status-message"></div>
+                </div>
+
+                <div class="documents-list" id="documentsList">
+                    <h3>Uploaded Documents</h3>
+                    <ul id="documentsUl"></ul>
+                </div>
+            </div>
+
+            <!-- Chat Section -->
+            <div class="chat-section">
+                <h2>Chat with Documents</h2>
+                <div class="chat-container">
+                    <div class="chat-messages" id="chatMessages">
+                        <div class="message bot-message">
+                            <div class="message-content">
+                                <p>Hello! Upload a legal document to get started. I can help you understand and answer questions about your documents.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chat-input-container">
+                        <input 
+                            type="text" 
+                            id="chatInput" 
+                            placeholder="Ask a question about your legal document..." 
+                            disabled
+                        >
+                        <button id="sendBtn" class="btn btn-send" disabled>Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
