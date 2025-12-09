@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Legal Document RAG Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,7 +31,7 @@
                         <p>Click to upload PDF</p>
                         <p class="file-name" id="fileName"></p>
                     </div>
-                    <button id="uploadBtn" class="btn btn-primary" disabled>Upload Document</button>
+                    <button id="uploadBtn" class="btn btn-primary">Upload Document</button>
                     <div id="uploadStatus" class="status-message"></div>
                 </div>
 
@@ -60,10 +63,52 @@
                     </div>
                 </div>
             </div>
+            
+            <!-- Legal Agents Section -->
+            <div class="agents-section">
+                <h2>Legal Document Analysis</h2>
+                <div class="agents-container">
+                    <div class="agent-tabs">
+                        <button class="agent-tab active" data-agent="risk-analysis">Risk Analysis</button>
+                        <button class="agent-tab" data-agent="key-highlights">Key Highlights</button>
+                        <button class="agent-tab" data-agent="summary">Document Summary</button>
+                        <button class="agent-tab" data-agent="clauses">Clause Analysis</button>
+                    </div>
+                    
+                    <div class="agent-content">
+                        <div class="agent-panel active" id="risk-analysis-panel">
+                            <h3>Risk Analysis</h3>
+                            <p>Identify potential legal and financial risks in your document.</p>
+                            <button class="btn btn-primary agent-action-btn" data-agent="risk-analysis">Analyze Risks</button>
+                            <div class="agent-result" id="risk-analysis-result"></div>
+                        </div>
+                        
+                        <div class="agent-panel" id="key-highlights-panel">
+                            <h3>Key Highlights</h3>
+                            <p>Extract important dates, parties, terms, and obligations.</p>
+                            <button class="btn btn-primary agent-action-btn" data-agent="key-highlights">Extract Highlights</button>
+                            <div class="agent-result" id="key-highlights-result"></div>
+                        </div>
+                        
+                        <div class="agent-panel" id="summary-panel">
+                            <h3>Document Summary</h3>
+                            <p>Generate a comprehensive summary of the document.</p>
+                            <button class="btn btn-primary agent-action-btn" data-agent="summary">Generate Summary</button>
+                            <div class="agent-result" id="summary-result"></div>
+                        </div>
+                        
+                        <div class="agent-panel" id="clauses-panel">
+                            <h3>Clause Analysis</h3>
+                            <p>Extract and analyze important clauses in the document.</p>
+                            <button class="btn btn-primary agent-action-btn" data-agent="clauses">Analyze Clauses</button>
+                            <div class="agent-result" id="clauses-result"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
     <script src="script.js"></script>
 </body>
 </html>
-
